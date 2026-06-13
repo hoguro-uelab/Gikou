@@ -1,0 +1,8 @@
+# Build artifacts
+bin/
+obj/
+
+# Learning outputs
+learning_log.txt
+learning_material.txt
+progress.bin
