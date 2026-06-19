@@ -62,6 +62,46 @@ pip install mcp httpx
 
 ### 4. Claude Desktopを再起動
 
+## Claude Code（CLI）で使う場合
+
+`/qiita-draft` スラッシュコマンド（`.claude/commands/qiita-draft.md`）は **Claude Code の機能**です。
+これを使うには、Qiita MCP を **Claude Code 側**に登録する必要があります。
+本リポジトリにはプロジェクトスコープの設定 `.mcp.json`（リポジトリ直下）を同梱しています。
+
+```json
+{
+  "mcpServers": {
+    "qiita": {
+      "command": "uv",
+      "args": ["run", "--directory", "MCP", "server.py"],
+      "env": {
+        "QIITA_ACCESS_TOKEN": "${QIITA_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+トークンはファイルに直接書かず、環境変数 `QIITA_ACCESS_TOKEN` を展開します。
+そのため **Claude Code を起動するシェルで環境変数を設定**してください：
+
+```bash
+export QIITA_ACCESS_TOKEN="取得したトークン"   # ~/.bashrc 等に書いておくと毎回不要
+claude                                          # リポジトリ直下で起動
+```
+
+初回はプロジェクトの `.mcp.json` を信頼するか確認されるので承認します。
+接続確認は次のいずれかで行います：
+
+```bash
+claude mcp list      # qiita が ✓ connected か
+```
+```
+/mcp                 # セッション内。create_qiita_item など4ツールが見えればOK
+```
+
+接続できたら `/qiita-draft` で記事生成・投稿ができます（詳細は `/qiita-draft` のヘルプ参照）。
+
 ## 使い方（Claudeへの指示例）
 
 ```

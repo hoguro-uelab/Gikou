@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "qiita": {
+      "command": "uv",
+      "args": ["run", "--directory", "MCP", "server.py"],
+      "env": {
+        "QIITA_ACCESS_TOKEN": "${QIITA_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
