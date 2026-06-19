@@ -1,0 +1,14 @@
+[project]
+name = "qiita-mcp"
+version = "0.1.0"
+description = "Qiita MCP Server — ClaudeからQiita記事（非公開・限定共有）の作成・管理を行う"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "httpx>=0.27.0",
+]
+
+# 単一スクリプト（server.py）として実行するだけで、ライブラリとして配布はしない。
+# これを指定しないと `uv sync` がプロジェクト自身のビルド（hatchling）を試みて失敗する。
+[tool.uv]
+package = false
