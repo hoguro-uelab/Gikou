@@ -9,15 +9,21 @@ private（限定共有）として作成し、公開はQiitaのWeb画面から�
 import asyncio
 import json
 import os
+from pathlib import Path
 from typing import Any
 
 import httpx
+from dotenv import load_dotenv
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
 from mcp.types import (
     TextContent,
     Tool,
 )
+
+# プロジェクトルート（MCP/ の親ディレクトリ）の .env を読み込む。
+# uv run --directory MCP で起動されても確実に参照できるよう、絶対パスで指定する。
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 QIITA_API_BASE = "https://qiita.com/api/v2"
 

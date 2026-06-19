@@ -1,3 +1,5 @@
+.env
+
 # Build artifacts
 bin/
 obj/
