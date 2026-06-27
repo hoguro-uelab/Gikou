@@ -97,7 +97,7 @@ claude                                          # リポジトリ直下で起動
 claude mcp list      # qiita が ✓ connected か
 ```
 ```
-/mcp                 # セッション内。create_qiita_item など4ツールが見えればOK
+/mcp                 # セッション内。create_qiita_item など各ツールが見えればOK
 ```
 
 接続できたら `/qiita-draft` で記事生成・投稿ができます（詳細は `/qiita-draft` のヘルプ参照）。
@@ -118,15 +118,30 @@ Claudeが自動で：
 
 ## 提供ツール
 
-| ツール名 | 説明 |
-|---|---|
-| `create_qiita_item` | 記事を非公開（限定共有）で新規作成 |
-| `update_qiita_item` | 既存の非公開記事を更新 |
-| `list_qiita_private_items` | 非公開記事の一覧を取得 |
-| `get_qiita_item` | 記事の詳細を取得 |
+| ツール名 | 説明 | 対象 |
+|---|---|---|
+| `create_qiita_item` | 記事を非公開（限定共有）で新規作成 | 自分（private固定） |
+| `update_qiita_item` | 既存記事を更新（公開状態は現状維持） | 自分 |
+| `list_qiita_private_items` | 非公開記事の一覧を取得 | 自分 |
+| `list_my_qiita_items` | 自分の記事一覧を取得（`visibility` で公開/非公開/全件を切替、既定は全件） | 自分 |
+| `get_qiita_item` | 記事IDを指定して詳細（本文含む）を取得 | 自分・他人の公開記事 |
+| `search_qiita_items` | Qiita全体をキーワード検索（`tag:`・`user:`・`stocks:>N` 等の修飾子可） | 全Qiita |
+| `list_qiita_items_by_tag` | 指定タグの記事一覧を取得 | 全Qiita |
+
+### 閲覧と投稿のポリシー
+
+- **閲覧系**（`list_my_qiita_items` / `get_qiita_item` / `search_qiita_items` / `list_qiita_items_by_tag`）は
+  公開記事・他人の記事も対象にできます。
+- **作成**（`create_qiita_item`）は意図しない公開を防ぐため、常に `private: true`（非公開・限定共有）で投稿します。
+- **更新**（`update_qiita_item`）は記事の**現在の公開状態をそのまま維持**します。
+
+> ⚠️ **Qiita の重要な仕様**: 一度全体公開した記事は、限定共有（非公開）に戻せません（API・Web ともに不可。手段は削除のみ）。
+> そのため `update_qiita_item` で**公開記事を更新すると、その変更は即座に公開されます**（`private: true` を送っても無視されます）。
+> 公開前に内容を確認したい場合は、記事を**限定共有のまま編集・確認し、確定してから一度だけ公開**してください。
 
 ## 注意
 
 - Qiita API v2 には「下書き」機能がないため、記事は `private: true`（非公開・限定共有）として作成されます
-- `create_qiita_item` は必ず `private: true` で作成します
+- `create_qiita_item` は必ず `private: true` で作成します（公開はWeb画面から手動）
+- `update_qiita_item` は公開状態を変えません。公開記事への更新は即時反映され、非公開へ戻すことはできません
 - 公開はQiitaのWeb画面から手動で行ってください（意図しない公開を防ぐため）
